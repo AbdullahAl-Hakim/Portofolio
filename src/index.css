@@ -1,0 +1,372 @@
+@import "tailwindcss";
+
+/* ---------- Font (hanya subset latin supaya build tetap ringan) ---------- */
+@font-face {
+  font-family: "Anybody Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  font-stretch: 50% 150%;
+  src: url("../node_modules/@fontsource-variable/anybody/files/anybody-latin-wdth-normal.woff2")
+    format("woff2-variations");
+}
+@font-face {
+  font-family: "Instrument Sans Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 700;
+  src: url("../node_modules/@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2")
+    format("woff2-variations");
+}
+@font-face {
+  font-family: "DM Mono";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("../node_modules/@fontsource/dm-mono/files/dm-mono-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "DM Mono";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url("../node_modules/@fontsource/dm-mono/files/dm-mono-latin-500-normal.woff2") format("woff2");
+}
+
+/* ---------- Token ---------- */
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-spot: var(--spot);
+  --color-onspot: var(--on-spot);
+  --color-print: #f6f5f0;
+  --color-printink: #121211;
+  --font-display: "Anybody Variable", "Arial Narrow", sans-serif;
+  --font-sans: "Instrument Sans Variable", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, monospace;
+}
+
+:root {
+  --paper: #e9e8e3;
+  --paper-2: #dcdbd4;
+  --ink: #121211;
+  --ink-soft: #55554f;
+  --line: rgba(18, 18, 17, 0.16);
+  --spot: #2b44ff;
+  --on-spot: #ffffff;
+  --duo-blend: screen;
+  color-scheme: light;
+}
+:root[data-paper="gelap"] {
+  --paper: #131312;
+  --paper-2: #1e1e1c;
+  --ink: #ecebe6;
+  --ink-soft: #a5a49d;
+  --line: rgba(236, 235, 230, 0.2);
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--paper);
+}
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+  transition:
+    background-color 0.4s,
+    color 0.4s;
+}
+::selection {
+  background: var(--spot);
+  color: var(--on-spot);
+}
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+button,
+a,
+[role="button"],
+[role="radio"] {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+button:disabled:not(.jelas) {
+  opacity: 0.4;
+}
+kbd {
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+  border: 1px solid var(--ink);
+  padding: 0.05em 0.4em;
+  white-space: nowrap;
+}
+
+/* ---------- Tipografi ---------- */
+.judul {
+  font-family: var(--font-display);
+  font-variation-settings:
+    "wdth" 118,
+    "wght" 820;
+  line-height: 0.94;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.35;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+/* ---------- Tombol ---------- */
+.tombol {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.6rem 1rem;
+  border: 1.5px solid var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: transparent;
+  transition:
+    background-color 0.15s,
+    color 0.15s,
+    transform 0.1s;
+}
+.tombol:hover:not(:disabled) {
+  background: var(--ink);
+  color: var(--paper);
+}
+.tombol:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.tombol-isi {
+  background: var(--spot);
+  border-color: var(--spot);
+  color: var(--on-spot);
+}
+.tombol-isi:hover:not(:disabled) {
+  border-color: var(--ink);
+}
+
+/* ---------- Kolom isian di dalam kalimat ---------- */
+.isian {
+  background-color: transparent;
+  background-image: linear-gradient(90deg, var(--ink) 62%, transparent 0);
+  background-size: 0.26em 0.07em;
+  background-repeat: repeat-x;
+  background-position: left bottom;
+}
+.isian:hover,
+.isian:focus {
+  background-color: var(--paper-2);
+}
+.isian:focus {
+  background-image: linear-gradient(var(--ink), var(--ink));
+}
+
+/* ---------- Tekstur & tinta ---------- */
+.bintik {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.09;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+.duo {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--spot);
+  transition: background-color 0.4s;
+}
+.duo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.15);
+  mix-blend-mode: var(--duo-blend);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ---------- Nama cair ---------- */
+.cair {
+  font-family: var(--font-display);
+  line-height: 0.82;
+  white-space: nowrap;
+  text-transform: uppercase;
+  user-select: none;
+  touch-action: pan-y;
+}
+.cair span {
+  display: inline-block;
+  padding-inline: 0.012em;
+  font-variation-settings:
+    "wdth" 100,
+    "wght" 575;
+}
+
+/* ---------- Meja karya ---------- */
+.meja {
+  background-color: var(--paper-2);
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: -1px -1px;
+  transition:
+    height 0.5s cubic-bezier(0.2, 0.9, 0.25, 1),
+    background-color 0.4s;
+}
+.meja.settling .kartu {
+  transition: transform 0.65s cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+.kartu-in {
+  box-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.12),
+    0 16px 22px -14px rgba(0, 0, 0, 0.5);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.kartu:hover .kartu-in,
+.kartu:focus-visible .kartu-in {
+  transform: translateY(-3px);
+}
+.kartu.is-held {
+  cursor: grabbing;
+}
+.kartu.is-held .kartu-in {
+  transform: scale(1.04);
+  box-shadow: 0 34px 40px -20px rgba(0, 0, 0, 0.6);
+}
+
+/* ---------- Lembar detail ---------- */
+dialog.lembar::backdrop {
+  background: rgba(10, 10, 10, 0.55);
+}
+dialog.lembar[open] {
+  animation: masuk 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes masuk {
+  from {
+    transform: translateX(48px);
+    opacity: 0;
+  }
+}
+
+/* ---------- Laras ---------- */
+@keyframes riak {
+  from {
+    transform: scale(0.4);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.28);
+    opacity: 0;
+  }
+}
+.riak {
+  animation: riak 0.7s ease-out both;
+}
+@keyframes pencu {
+  0% {
+    background: var(--spot);
+    transform: scale(0.82);
+  }
+  100% {
+    background: var(--ink);
+    transform: scale(1);
+  }
+}
+.pencu-pukul {
+  animation: pencu 0.55s ease-out both;
+}
+
+/* ---------- Buku tamu ---------- */
+@keyframes tempel {
+  from {
+    transform: scale(1.35) rotate(0deg);
+    opacity: 0;
+  }
+}
+.tempel {
+  animation: tempel 0.35s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+
+/* ---------- Struk ---------- */
+.struk {
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%;
+}
+@keyframes cetak {
+  from {
+    transform: translateY(-101%);
+  }
+  to {
+    transform: none;
+  }
+}
+.struk-cetak {
+  animation: cetak 1.9s steps(32, end) both;
+}
+@keyframes kedip {
+  50% {
+    opacity: 0.25;
+  }
+}
+.kedip {
+  animation: kedip 1.4s steps(2, end) infinite;
+}
+
+/* ---------- Preferensi gerak ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Cetak: hanya struk ---------- */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  #struk-kertas,
+  #struk-kertas * {
+    visibility: visible !important;
+  }
+  #struk-kertas {
+    position: fixed;
+    left: 0;
+    top: 0;
+    animation: none !important;
+    transform: none !important;
+  }
+}
