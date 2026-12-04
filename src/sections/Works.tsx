@@ -259,7 +259,7 @@ export function Works() {
         </div>
         <div className="max-w-[44ch]">
           <p className="text-soft">
-            Enam proyek, dicetak jadi kartu. Seret, lempar, tumpuk — atau klik untuk membaca ceritanya. Dengan
+            Tujuh proyek, dicetak jadi kartu. Seret, lempar, tumpuk — atau klik untuk membaca ceritanya. Dengan
             keyboard: <kbd>Tab</kbd> ke kartu, <kbd>Enter</kbd> membuka, tombol panah menggeser.
           </p>
           <div className="mt-4 flex flex-wrap gap-2">
@@ -409,6 +409,21 @@ function Sheet({
               <dd>{k.perkakas.join(" · ")}</dd>
             </dl>
             <p className="mt-7 max-w-[58ch] text-[17px] leading-relaxed">{k.cerita}</p>
+            {k.tautan && k.tautan.length > 0 && (
+              <div className="mt-7 flex flex-wrap gap-2">
+                {k.tautan.map((t, ti) => (
+                  <a
+                    key={t.url}
+                    href={t.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={ti === 0 ? "tombol tombol-isi" : "tombol"}
+                  >
+                    {t.label} <span aria-hidden>↗</span>
+                  </a>
+                ))}
+              </div>
+            )}
             <div className="mt-10 flex flex-wrap gap-2">
               <button type="button" className="tombol" onClick={() => go(-1)}>
                 <span aria-hidden>←</span> Sebelumnya

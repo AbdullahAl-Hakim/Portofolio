@@ -6,6 +6,7 @@ import kopi from "../assets/karya/kopi.jpg";
 import laras from "../assets/karya/laras.jpg";
 import rimba from "../assets/karya/rimba.jpg";
 import senandika from "../assets/karya/senandika.jpg";
+import sniperRimba from "../assets/karya/sniper-rimba.jpg";
 import warung from "../assets/karya/warung.jpg";
 
 export const profil = {
@@ -30,6 +31,7 @@ export type Karya = {
   cerita: string;
   gambar: string;
   alt: string;
+  tautan?: { label: string; url: string }[];
 };
 
 export const karya: Karya[] = [
@@ -104,6 +106,26 @@ export const karya: Karya[] = [
       "Menata ulang tampilan Reviewer Dashboard dengan tab tahapan review, metrik ketepatan waktu, dan grafik aktivitas. Di sisi keamanan, saya menerapkan proteksi login brute-force, dual-layer rate limiting pada registrasi, serta pesan galat multi-bahasa Indonesia dan Inggris.",
     gambar: laras,
     alt: "Ilustrasi proyek Open Access Flow — dasbor reviewer dan keamanan OJS 3.4.",
+  },
+  {
+    id: "rimba-sniper",
+    judul: "RIMBA Sniper 3D",
+    tahun: "2026",
+    ringkas: "Game berburu sniper 3D di peramban & Android dengan balistik realistis, kamera peluru, dan bengkel senjata 3D.",
+    peran: "Game & WebGL developer",
+    perkakas: ["Three.js", "TypeScript", "React", "Capacitor"],
+    cerita:
+      "Membangun game sniper 3D dari nol di atas Three.js dengan simulasi gravitasi, hambatan udara, arah angin, pengaturan zeroing jarak, dan kamera peluru sinematik. Dilengkapi tiga bioma 3D, tiga mode permainan (berburu bebas, misi, dan lapangan latihan), bengkel kustomisasi senapan 3D, serta pemaketan APK Android otomatis lewat Capacitor dan GitHub Actions.",
+    gambar: sniperRimba,
+    alt: "Ilustrasi proyek RIMBA Sniper Hunter 3D — game berburu 3D berbasis Three.js dan Capacitor.",
+    tautan: [
+      { label: "Main di Browser", url: "https://sniper-hunter-game.vercel.app" },
+      {
+        label: "Download APK",
+        url: "https://github.com/AbdullahAl-Hakim/Sniper-Hunter-Game/releases/latest/download/rimba-sniper-hunter.apk",
+      },
+      { label: "GitHub", url: "https://github.com/AbdullahAl-Hakim/Sniper-Hunter-Game" },
+    ],
   },
 ];
 
