@@ -1,13 +1,8 @@
 /**
  * SEMUA ISI SITUS PORTOFOLIO ABDULLAH AL-HAKIM.
  */
-import angkot from "../assets/karya/angkot.jpg";
-import kopi from "../assets/karya/kopi.jpg";
 import laras from "../assets/karya/laras.jpg";
-import rimba from "../assets/karya/rimba.jpg";
-import senandika from "../assets/karya/senandika.jpg";
 import sniperRimba from "../assets/karya/sniper-rimba.jpg";
-import warung from "../assets/karya/warung.jpg";
 
 export const profil = {
   nama: "Abdullah Al-Hakim",
@@ -36,76 +31,16 @@ export type Karya = {
 
 export const karya: Karya[] = [
   {
-    id: "kdoc",
-    judul: "KDoc Portal",
+    id: "gymtracker",
+    judul: "GymTracker",
     tahun: "2026",
-    ringkas: "Portal dokumen tim dengan editor kanvas bergaya Google Docs dan ekspor DomPDF.",
-    peran: "Full-stack developer",
-    perkakas: ["TypeScript", "HTML5 Canvas", "Laravel", "DomPDF"],
+    ringkas: "Aplikasi Android pelacak latihan gym dengan riwayat, statistik, PR, dan pengingat istirahat.",
+    peran: "Mobile developer",
+    perkakas: ["React Native", "TypeScript", "SQLite", "Notifee"],
     cerita:
-      "Terlibat dalam migrasi editor dokumen internal dari TipTap ke HTML5 Canvas Editor tanpa merusak dokumen lama. Saya mengerjakan konversi data, ruler margin, grafik, daftar isi, watermark, hingga optimasi ekspor PDF dari Puppeteer ke DomPDF dengan dukungan lebih dari 20 jenis font.",
-    gambar: warung,
-    alt: "Ilustrasi proyek KDoc Portal — manajemen dokumen dan editor kanvas.",
-  },
-  {
-    id: "jats-editor",
-    judul: "JATS Editor",
-    tahun: "2026",
-    ringkas: "Editor naskah ilmiah JATS XML berbasis kanvas dengan konversi DOCX via Go Worker.",
-    peran: "Full-stack & canvas engineer",
-    perkakas: ["TypeScript", "Canvas", "Go", "Vitest"],
-    cerita:
-      "Menulis dan menyunting naskah ilmiah JATS XML biasanya terasa kaku. Di ekosistem JATS Editor, saya mengimplementasikan blok kode, ruler tab stops, presisi tata letak kanvas, serta parser DOCX Track Changes berbasis worker Go yang diverifikasi lewat pengujian otomatis.",
-    gambar: angkot,
-    alt: "Ilustrasi proyek JATS Editor — penyunting naskah ilmiah berbasis kanvas.",
-  },
-  {
-    id: "jats-scholar",
-    judul: "JATS Scholar",
-    tahun: "2026",
-    ringkas: "Portal indeks publikasi ilmiah dengan panel moderasi admin dan keamanan API HMAC.",
-    peran: "Full-stack developer",
-    perkakas: ["Laravel", "TypeScript", "HMAC API", "OJS"],
-    cerita:
-      "Portal indeks untuk artikel jurnal ilmiah yang terhubung langsung ke Open Journal Systems. Saya menambahkan autentikasi Remember Me, memperkuat integrasi antar-layanan menggunakan signature API HMAC, serta menyempurnakan alur moderasi di panel admin.",
-    gambar: rimba,
-    alt: "Ilustrasi proyek JATS Scholar — portal indeks publikasi ilmiah.",
-  },
-  {
-    id: "jats-viewer",
-    judul: "JATS Viewer",
-    tahun: "2026",
-    ringkas: "Pembaca artikel ilmiah JATS XML multi-bahasa dengan rendering rumus MathJax.",
-    peran: "Front-end developer",
-    perkakas: ["Svelte", "Astro", "MathJax", "TypeScript"],
-    cerita:
-      "Menyajikan artikel ilmiah agar nyaman dibaca di layar dengan navigasi dalam bahasa Indonesia, Inggris, dan Prancis. Saya memperbaiki konsistensi navigasi multi-bahasa serta menormalisasi tampilan rumus matematika MathJax agar tetap rapi di berbagai tema OJS.",
-    gambar: senandika,
-    alt: "Ilustrasi proyek JATS Viewer — pembaca artikel ilmiah multi-bahasa.",
-  },
-  {
-    id: "lisensi",
-    judul: "Sistem Lisensi",
-    tahun: "2026",
-    ringkas: "Aplikasi manajemen lisensi multi-vendor dengan generator massal dan audit log.",
-    peran: "Backend & panel developer",
-    perkakas: ["PHP 8.4", "Laravel 13", "Filament", "Livewire"],
-    cerita:
-      "Melakukan upgrade sistem ke PHP 8.4 dan Laravel 13, merancang skema isolasi data multi-vendor lengkap dengan audit log, membangun License Generator massal, modul Rights Transfer, impor data CSV/Excel dari Service Panel, serta dasbor statistik dan laporan PDF.",
-    gambar: kopi,
-    alt: "Ilustrasi proyek Sistem Manajemen Lisensi multi-vendor.",
-  },
-  {
-    id: "open-access-flow",
-    judul: "Open Access Flow",
-    tahun: "2026",
-    ringkas: "Dasbor reviewer OJS 3.4 dan penguatan keamanan anti brute-force.",
-    peran: "Full-stack & security developer",
-    perkakas: ["PHP", "OJS 3.4", "PHPUnit", "Security"],
-    cerita:
-      "Menata ulang tampilan Reviewer Dashboard dengan tab tahapan review, metrik ketepatan waktu, dan grafik aktivitas. Di sisi keamanan, saya menerapkan proteksi login brute-force, dual-layer rate limiting pada registrasi, serta pesan galat multi-bahasa Indonesia dan Inggris.",
+      "Membangun aplikasi pelacak latihan gym untuk Android dari nol dengan React Native. Fitur utamanya mencakup daftar workout dan pustaka latihan, sesi latihan dengan rest timer, riwayat, statistik mingguan, deteksi personal record, pencatatan berat badan, notifikasi, serta backup dan restore data. Data disimpan lokal di SQLite sehingga bisa dipakai tanpa internet.",
     gambar: laras,
-    alt: "Ilustrasi proyek Open Access Flow — dasbor reviewer dan keamanan OJS 3.4.",
+    alt: "Ilustrasi proyek GymTracker — aplikasi Android pelacak latihan gym.",
   },
   {
     id: "rimba-sniper",
@@ -132,11 +67,11 @@ export const karya: Karya[] = [
 export const tanya = [
   {
     q: "Sebenarnya kamu ngerjain apa?",
-    a: "Saya membangun aplikasi web secara full-stack — dari arsitektur backend Laravel & worker Go sampai antarmuka interaktif berbasis TypeScript dan HTML5 Canvas. Fokus saya adalah membuat perangkat lunak yang rapi di bawah kap, tapi tetap enak dipakai.",
+    a: "Saya membangun aplikasi web, game, dan aplikasi mobile — dari antarmuka interaktif berbasis TypeScript dan WebGL sampai aplikasi Android dengan React Native. Fokus saya adalah membuat perangkat lunak yang rapi di bawah kap, tapi tetap enak dipakai.",
   },
   {
     q: "Pengalaman terbesar sejauh ini apa?",
-    a: "Saat PKL di PT Inovasi Informatik Sinergi (OpenSynergic), saya berkontribusi lebih dari 131 commit di 6 proyek dan 9 repository — mulai dari editor dokumen kanvas, sistem lisensi Laravel 13, sampai ekosistem publikasi ilmiah OJS & JATS.",
+    a: "Saat PKL di PT Inovasi Informatik Sinergi (OpenSynergic), saya ikut berkontribusi pada beberapa proyek milik perusahaan — mulai dari editor dokumen kanvas, sistem lisensi Laravel, sampai ekosistem publikasi ilmiah OJS & JATS. Proyek-proyek itu milik tim dan perusahaan, bukan karya pribadi, jadi tidak saya pajang di bagian karya.",
   },
   {
     q: "Kenapa situs harus “bisa diajak main”?",
