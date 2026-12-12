@@ -250,7 +250,7 @@ export function Works() {
     <section id="karya" className="scroll-mt-14 border-t border-ink px-5 py-20 md:px-10 md:py-28">
       <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
         <div>
-          <p className="label text-soft">Karya terpilih · 2025—2026</p>
+          <p className="label text-soft">Karya terpilih · 2026</p>
           <h2 className="judul mt-3 text-[clamp(2.5rem,7.5vw,6.5rem)]">
             Lempar-lempar
             <br />
@@ -259,7 +259,7 @@ export function Works() {
         </div>
         <div className="max-w-[44ch]">
           <p className="text-soft">
-            Tujuh proyek, dicetak jadi kartu. Seret, lempar, tumpuk — atau klik untuk membaca ceritanya. Dengan
+            {karya.length} proyek pribadi, dicetak jadi kartu. Seret, lempar, tumpuk — atau klik untuk membaca ceritanya. Dengan
             keyboard: <kbd>Tab</kbd> ke kartu, <kbd>Enter</kbd> membuka, tombol panah menggeser.
           </p>
           <div className="mt-4 flex flex-wrap gap-2">
