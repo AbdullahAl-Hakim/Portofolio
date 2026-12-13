@@ -353,20 +353,59 @@ dialog.lembar[open] {
   }
 }
 
-/* ---------- Cetak: hanya struk ---------- */
+/* ---------- Cetak: hanya struk (1 halaman utuh) ---------- */
 @media print {
-  body * {
-    visibility: hidden !important;
+  @page {
+    margin: 12mm;
   }
-  #struk-kertas,
-  #struk-kertas * {
-    visibility: visible !important;
+  html,
+  body {
+    background: #ffffff !important;
+    color: #121211 !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+  header,
+  nav,
+  footer,
+  .bintik,
+  .no-print,
+  main > section:not(#struk) {
+    display: none !important;
+  }
+  #struk {
+    display: block !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  #struk-grid {
+    display: block !important;
+  }
+  #struk-kolom {
+    margin: 0 auto !important;
+    width: auto !important;
+  }
+  #struk-holder {
+    filter: none !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    margin: 0 !important;
   }
   #struk-kertas {
-    position: fixed;
-    left: 0;
-    top: 0;
+    position: static !important;
+    visibility: visible !important;
     animation: none !important;
     transform: none !important;
+    -webkit-mask: none !important;
+    mask: none !important;
+    width: 88mm;
+    max-width: 100%;
+    margin: 0 auto !important;
+    border: 1px dashed #121211;
+    background: #f6f5f0 !important;
+    color: #121211 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 }

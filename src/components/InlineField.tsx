@@ -5,20 +5,31 @@ type Props = {
   label: string;
   maxLength?: number;
   autoComplete?: string;
+  type?: "text" | "email";
+  autoCapitalize?: "none" | "sentences" | "words" | "characters";
 };
 
 /**
  * Kolom isian yang duduk di tengah kalimat dan melebar mengikuti isinya.
  * Span tak terlihat menentukan lebar; input ditumpuk di sel grid yang sama.
  */
-export function InlineField({ value, onChange, placeholder, label, maxLength = 24, autoComplete = "off" }: Props) {
+export function InlineField({
+  value,
+  onChange,
+  placeholder,
+  label,
+  maxLength = 24,
+  autoComplete = "off",
+  type = "text",
+  autoCapitalize = "words",
+}: Props) {
   return (
     <span className="relative inline-block max-w-full align-baseline">
       <span aria-hidden className="invisible whitespace-pre px-[0.15em]">
         {value || placeholder}
       </span>
       <input
-        type="text"
+        type={type}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         onKeyDown={(e) => {
@@ -28,7 +39,7 @@ export function InlineField({ value, onChange, placeholder, label, maxLength = 2
         aria-label={label}
         maxLength={maxLength}
         autoComplete={autoComplete}
-        autoCapitalize="words"
+        autoCapitalize={autoCapitalize}
         spellCheck={false}
         enterKeyHint="done"
         data-cursor="ketik di sini"

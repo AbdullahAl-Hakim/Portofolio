@@ -6,6 +6,7 @@ import { cn } from "../utils/cn";
 
 const NAV = [
   { id: "karya", label: "Karya" },
+  { id: "jejak", label: "Jejak" },
   { id: "tentang", label: "Tentang" },
   { id: "laras", label: "Laras" },
   { id: "tamu", label: "Tamu" },

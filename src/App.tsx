@@ -7,6 +7,7 @@ import { About } from "./sections/About";
 import { Contact } from "./sections/Contact";
 import { Guestbook } from "./sections/Guestbook";
 import { Hero } from "./sections/Hero";
+import { Journey } from "./sections/Journey";
 import { Laras } from "./sections/Laras";
 import { Receipt } from "./sections/Receipt";
 import { Works } from "./sections/Works";
@@ -26,6 +27,7 @@ export default function App() {
       <main>
         <Hero />
         <Works />
+        <Journey />
         <About />
         <Laras />
         <Guestbook />

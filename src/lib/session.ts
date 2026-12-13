@@ -80,6 +80,7 @@ export type Stats = {
   clicks: number;
   thrown: number;
   opened: number;
+  journeys: number;
   asked: number;
   notes: number;
   doodles: number;
@@ -92,11 +93,15 @@ export const stats = createStore<Stats>({
   clicks: 0,
   thrown: 0,
   opened: 0,
+  journeys: 0,
   asked: 0,
   notes: 0,
   doodles: 0,
   inks: 0,
 });
+
+/** Indeks kartu karya yang sedang dibuka (dipakai bersama oleh Works & Journey). */
+export const activeWork = createStore<number | null>(null);
 
 export const startedAt = Date.now();
 

@@ -87,6 +87,104 @@ export const karya: Karya[] = [
   },
 ];
 
+export type JejakKategori = "pendidikan" | "pengalaman" | "pencapaian";
+
+export type Jejak = {
+  id: string;
+  kategori: JejakKategori;
+  periode: string;
+  judul: string;
+  instansi: string;
+  lokasi?: string;
+  ringkas: string;
+  poin: string[];
+  tag?: string[];
+  aktif?: boolean;
+  /** Jika diisi, pencapaian ini dapat langsung membuka kartu proyek terkait di bagian #karya. */
+  karyaId?: string;
+};
+
+export const jejak: Jejak[] = [
+  {
+    id: "smkn4-rpl",
+    kategori: "pendidikan",
+    periode: "2023 – Sekarang",
+    judul: "Rekayasa Perangkat Lunak (RPL)",
+    instansi: "SMKN 4 Banjarmasin",
+    lokasi: "Banjarmasin",
+    ringkas:
+      "Menempuh pendidikan kejuruan di jurusan Rekayasa Perangkat Lunak dengan fokus pengembangan aplikasi web, mobile, dan rekayasa perangkat lunak.",
+    poin: [
+      "Mempelajari fondasi pemrograman, basis data relasional, arsitektur web full-stack, serta pengujian perangkat lunak.",
+      "Membangun proyek eksperimental lintas platform mulai dari aplikasi web interaktif, game 3D WebGL, hingga aplikasi Android.",
+      "Membiasakan alur kerja Git, branch terfokus, serta lingkungan pengembangan Linux dan Docker.",
+    ],
+    tag: ["XII RPL", "Web & Mobile", "Rekayasa Perangkat Lunak"],
+    aktif: true,
+  },
+  {
+    id: "pkl-opensynergic",
+    kategori: "pengalaman",
+    periode: "2025 – 2026",
+    judul: "PKL — Full-Stack Developer",
+    instansi: "PT Inovasi Informatik Sinergi (OpenSynergic)",
+    lokasi: "Praktik Kerja Lapangan",
+    ringkas:
+      "Berkontribusi langsung pada proyek produksi perusahaan bersama tim, mulai dari editor dokumen kanvas hingga ekosistem publikasi ilmiah.",
+    poin: [
+      "Ikut mengerjakan editor dokumen berbasis HTML5 Canvas dengan presisi tata letak tinggi.",
+      "Mengembangkan dan merawat sistem lisensi berbasis Laravel dengan pengujian otomatis (PHPUnit).",
+      "Terlibat di ekosistem publikasi ilmiah OJS 3.4, konversi JATS XML, serta normalisasi rumus MathJax.",
+    ],
+    tag: ["Laravel", "TypeScript", "HTML5 Canvas", "OJS & JATS", "PHPUnit"],
+  },
+  {
+    id: "pencapaian-rimba-sniper",
+    kategori: "pencapaian",
+    periode: "2026",
+    judul: "Merilis RIMBA Sniper 3D (Web/PWA & APK Android)",
+    instansi: "Proyek Pribadi",
+    ringkas:
+      "Membangun game berburu sniper 3D dari nol dengan simulasi balistik realistis, tiga bioma, dan build APK Android otomatis via GitHub Actions.",
+    poin: [
+      "Simulasi fisika gravitasi, hambatan udara, arah angin, zeroing jarak, dan kamera peluru sinematik.",
+      "Mendukung instalasi PWA offline di PC sekaligus pemaketan APK Android melalui Capacitor.",
+    ],
+    tag: ["Three.js", "TypeScript", "PWA", "Capacitor"],
+    karyaId: "rimba-sniper",
+  },
+  {
+    id: "pencapaian-the-quintilum",
+    kategori: "pencapaian",
+    periode: "2026",
+    judul: "Merilis The Quintilum (3D Survival Horror Multiplayer)",
+    instansi: "Proyek Pribadi",
+    ringkas:
+      "Merancang game survival horror 3D multi-lantai lengkap dengan AI entitas, audio prosedural, dan mode multiplayer P2P lintas perangkat.",
+    poin: [
+      "Implementasi multiplayer peer-to-peer tanpa server pusat menggunakan PeerJS.",
+      "Dilengkapi kontrol sentuh mobile, pengaturan kualitas grafis, dan rilis APK Android resmi.",
+    ],
+    tag: ["Three.js", "PeerJS", "WebGL", "Capacitor"],
+    karyaId: "the-quintilum",
+  },
+  {
+    id: "pencapaian-sonata",
+    kategori: "pencapaian",
+    periode: "2026",
+    judul: "Membangun Sonata (Monorepo Pemutar Musik + AI)",
+    instansi: "Proyek Pribadi",
+    ringkas:
+      "Menyatukan aplikasi Android offline-first, Web Player, paket TypeScript bersama, dan backend streaming FastAPI dalam satu monorepo.",
+    poin: [
+      "Mendukung pemutaran latar belakang, unduhan offline, lirik, sleep timer, dan AI Music Assistant berbasis Gemini.",
+      "Terintegrasi dengan layanan streaming Python FastAPI untuk kebutuhan lintas platform.",
+    ],
+    tag: ["React Native", "Expo", "FastAPI", "Monorepo"],
+    karyaId: "sonata",
+  },
+];
+
 export const tanya = [
   {
     q: "Sebenarnya kamu ngerjain apa?",

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Duotone } from "../components/Duotone";
 import { karya } from "../data/content";
-import { bump, stats } from "../lib/session";
+import { activeWork, bump, stats } from "../lib/session";
 import { useStore } from "../lib/store";
 import { cn } from "../utils/cn";
 
@@ -42,7 +42,8 @@ export function Works() {
   const [w, setW] = useState(0);
   const [mode, setMode] = useState<Mode>(() => (window.innerWidth < 640 ? "rapi" : "acak"));
   const [seed, setSeed] = useState(0);
-  const [open, setOpen] = useState<number | null>(null);
+  const open = useStore(activeWork);
+  const setOpen = (next: number | null) => activeWork.set(next);
 
   const geo = useMemo(() => {
     const small = w < 520;
