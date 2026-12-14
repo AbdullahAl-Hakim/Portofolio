@@ -74,15 +74,16 @@ export const karya: Karya[] = [
     id: "sonata",
     judul: "Sonata",
     tahun: "2026",
-    ringkas: "Pemutar musik pribadi lintas platform (Android APK & Web) berbentuk monorepo dengan unduhan offline, lirik, dan asisten AI.",
-    peran: "Full-stack & mobile developer",
-    perkakas: ["React Native", "Expo", "TypeScript", "React", "FastAPI", "Python"],
+    ringkas: "Pemutar musik pribadi lintas platform (Android APK, Desktop Rust/Tauri, & Web) dengan unduhan offline, Sonata AI lokal, dan Sonata Connect (remote HP via QR & sync 1 akun).",
+    peran: "Full-stack, desktop & mobile developer",
+    perkakas: ["Rust", "Tauri", "React Native", "Expo", "TypeScript", "React"],
     cerita:
-      "Membangun aplikasi pemutar musik pribadi dalam struktur monorepo: aplikasi Android utama (Expo & React Native) dengan pemutaran latar belakang, unduhan offline, playlist dan koleksi pribadi, lirik, sleep timer, serta AI Music Assistant berbasis Gemini — berdampingan dengan Web Player (Vite + React), paket shared TypeScript, dan backend streaming Python FastAPI.",
+      "Membangun ekosistem pemutar musik pribadi dalam struktur monorepo: aplikasi Android (Expo & React Native) dan aplikasi Desktop native mandiri (Rust + Tauri v2 + Axum) tanpa perlu backend eksternal. Dilengkapi unduhan offline, lirik, sleep timer, Smart Shuffle, 6 tema warna, Sonata AI lokal (OCR on-device ML Kit & impor playlist), serta Sonata Connect untuk remote control ala Spotify Connect via QR Code, handoff pemutaran HP ↔ Laptop, dan sinkronisasi library 1 akun secara real-time.",
     gambar: sonata,
-    alt: "Ilustrasi proyek Sonata — aplikasi pemutar musik pribadi untuk Android dan Web.",
+    alt: "Ilustrasi proyek Sonata — aplikasi pemutar musik pribadi untuk Android, Desktop, dan Web.",
     tautan: [
       { label: "GitHub", url: "https://github.com/AbdullahAl-Hakim/Sonata" },
+      { label: "Release", url: "https://github.com/AbdullahAl-Hakim/Sonata/releases/latest" },
     ],
   },
 ];
@@ -172,15 +173,15 @@ export const jejak: Jejak[] = [
     id: "pencapaian-sonata",
     kategori: "pencapaian",
     periode: "2026",
-    judul: "Membangun Sonata (Monorepo Pemutar Musik + AI)",
+    judul: "Membangun Sonata (Android, Desktop Rust/Tauri, & Sonata Connect)",
     instansi: "Proyek Pribadi",
     ringkas:
-      "Menyatukan aplikasi Android offline-first, Web Player, paket TypeScript bersama, dan backend streaming FastAPI dalam satu monorepo.",
+      "Menyatukan aplikasi Android offline-first, aplikasi Desktop native mandiri berbasis Rust + Tauri v2, Web Player, serta fitur Sonata Connect dalam satu monorepo.",
     poin: [
-      "Mendukung pemutaran latar belakang, unduhan offline, lirik, sleep timer, dan AI Music Assistant berbasis Gemini.",
-      "Terintegrasi dengan layanan streaming Python FastAPI untuk kebutuhan lintas platform.",
+      "Mendukung pemutaran latar belakang, unduhan offline lintas platform, 6 tema, lirik, sleep timer, dan Sonata AI lokal (on-device ML Kit OCR).",
+      "Dilengkapi Sonata Connect berbasis WebSocket LAN (pairing QR Code) untuk remote control Laptop dari HP, handoff playback, dan sinkronisasi 1 akun real-time.",
     ],
-    tag: ["React Native", "Expo", "FastAPI", "Monorepo"],
+    tag: ["Rust", "Tauri", "React Native", "Sonata Connect"],
     karyaId: "sonata",
   },
 ];
