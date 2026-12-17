@@ -11,6 +11,7 @@ import {
 } from "@phosphor-icons/react";
 import animeRisoImg from "../assets/rilis/anime-riso.jpg";
 import { AppDetailPage } from "../components/AppDetailPage";
+import { Duotone } from "../components/Duotone";
 import type { AppCategory, AppEntry } from "../data/releases";
 import { useReleases } from "../hooks/useReleases";
 import {
@@ -135,12 +136,12 @@ export function ReleasesView({
             </p>
           </div>
 
-          {/* Framed Anime Risograph Artwork */}
+          {/* Framed Anime Risograph Artwork (Ink-Reactive Duotone) */}
           <div className="relative aspect-[4/4.3] w-full overflow-hidden border border-ink bg-spot rounded-[2px]">
-            <img
+            <Duotone
               src={animeRisoImg}
               alt="Anime risograph editorial poster"
-              className="w-full h-full object-cover object-top select-none"
+              className="w-full h-full object-cover [&_img]:object-top"
             />
           </div>
 

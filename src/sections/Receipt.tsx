@@ -22,6 +22,7 @@ function renderReceiptPng(opts: {
   items: ReceiptRow[];
   bars: number[];
   guestName: string;
+  spotColor: string;
 }) {
   const scale = 2;
   const width = 420;
@@ -34,6 +35,7 @@ function renderReceiptPng(opts: {
     opts.items.length * rowH +
     32 +
     56 + // total + note
+    44 + // hanko stamp row
     58 + // barcode
     52; // footer + zigzag
 
@@ -138,8 +140,29 @@ function renderReceiptPng(opts: {
   ctx.textAlign = "left";
   ctx.fillText("Gratis. Bayarnya cukup dengan kabar.", padX, y);
 
+  // Stempel Hanko Jepang di PNG
+  y += 16;
+  drawDashed(y);
+  y += 22;
+  ctx.save();
+  ctx.font = '400 10px "DM Mono", ui-monospace, monospace';
+  ctx.fillStyle = "rgba(18, 18, 17, 0.7)";
+  ctx.textAlign = "left";
+  ctx.fillText("ZINE · ED. 2026", padX, y);
+
+  ctx.translate(width - padX - 42, y - 4);
+  ctx.rotate(-0.06);
+  ctx.strokeStyle = opts.spotColor;
+  ctx.fillStyle = opts.spotColor;
+  ctx.lineWidth = 2;
+  ctx.strokeRect(-42, -12, 84, 22);
+  ctx.font = '700 11px "DM Mono", ui-monospace, monospace';
+  ctx.textAlign = "center";
+  ctx.fillText("済 HAKIM", 0, 3);
+  ctx.restore();
+
   // Barcode
-  y += 18;
+  y += 14;
   const gap = 2;
   const totalBarW = opts.bars.reduce((acc, b) => acc + b, 0) + (opts.bars.length - 1) * gap;
   let bx = (width - totalBarW) / 2;
@@ -218,12 +241,15 @@ export function Receipt() {
   ];
 
   const downloadPng = () => {
+    const spotColor =
+      getComputedStyle(document.documentElement).getPropertyValue("--spot").trim() || "#2b44ff";
     const dataUrl = renderReceiptPng({
       title: profil.nama,
       meta: metaRows,
       items: statRows,
       bars,
       guestName: name,
+      spotColor,
     });
     if (!dataUrl) return;
     const a = document.createElement("a");
@@ -235,27 +261,50 @@ export function Receipt() {
   return (
     <section id="struk" className="scroll-mt-14 border-t border-ink px-5 py-20 md:px-10 md:py-28">
       <div id="struk-grid" className="grid gap-12 md:grid-cols-12">
-        <div className="no-print md:col-span-6">
-          <p className="label text-soft">Penutup · bukti kunjungan</p>
-          <h2 className="judul mt-3 text-[clamp(2.5rem,7vw,6rem)]">Ini struknya{name ? `, ${name}` : ""}.</h2>
-          <p className="mt-5 max-w-[44ch] text-soft">
-            Semua yang kamu lakukan di halaman ini dihitung: seberapa jauh kursormu berjalan, berapa kartu yang
-            kamu lempar, berapa jejak yang kamu baca, sampai nada yang kamu bunyikan. Angkanya terus bertambah selama
-            tab ini terbuka.
-          </p>
-          <p className="mt-3 max-w-[44ch] text-soft">
-            Tidak ada yang dikirim ke mana pun — hitungan ini hanya hidup di perambanmu.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-2">
-            <button type="button" className="tombol tombol-isi" onClick={downloadPng}>
-              Unduh PNG
-            </button>
-            <button type="button" className="tombol" onClick={() => window.print()}>
-              Cetak / PDF
-            </button>
-            <a href="#karya" className="tombol">
-              Main lagi <span aria-hidden>↑</span>
-            </a>
+        <div className="no-print md:col-span-6 flex flex-col justify-between gap-10">
+          <div>
+            <p className="label text-soft">領収 · Penutup · bukti kunjungan</p>
+            <h2 className="judul mt-3 text-[clamp(2.5rem,7vw,6rem)]">Ini struknya{name ? `, ${name}` : ""}.</h2>
+            <p className="mt-5 max-w-[44ch] text-soft">
+              Semua yang kamu lakukan di halaman ini dihitung: seberapa jauh kursormu berjalan, berapa kartu yang
+              kamu lempar, berapa jejak yang kamu baca, sampai nada yang kamu bunyikan. Angkanya terus bertambah selama
+              tab ini terbuka.
+            </p>
+            <p className="mt-3 max-w-[44ch] text-soft">
+              Tidak ada yang dikirim ke mana pun — hitungan ini hanya hidup di perambanmu.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-2">
+              <button type="button" className="tombol tombol-isi" onClick={downloadPng}>
+                Unduh PNG
+              </button>
+              <button type="button" className="tombol" onClick={() => window.print()}>
+                Cetak / PDF
+              </button>
+              <a href="#karya" className="tombol">
+                Main lagi <span aria-hidden>↑</span>
+              </a>
+            </div>
+          </div>
+
+          {/* Japanese Zine Colophon */}
+          <div className="hidden max-w-[40ch] border-t border-line pt-5 md:block">
+            <div className="flex items-center justify-between gap-4">
+              <span
+                aria-hidden
+                className="grid h-2.5 w-20 grid-cols-4 border border-ink/25"
+              >
+                <span className="bg-ink" />
+                <span className="bg-spot" />
+                <span className="bg-paper2" />
+                <span className="bg-soft" />
+              </span>
+              <span className="font-mono text-[11px] tracking-widest text-soft">
+                ハキム · 領収書 · 2026
+              </span>
+            </div>
+            <p className="mt-3 font-mono text-[11px] leading-relaxed text-soft">
+              COLOPHON — Dicetak langsung di peramban dengan tinta pilihanmu. Stempel <span className="text-spot font-semibold">済 HAKIM</span> ikut tercetak otomatis pada berkas PNG.
+            </p>
           </div>
         </div>
 
@@ -295,7 +344,20 @@ export function Receipt() {
                   <span>Rp 0</span>
                 </div>
                 <p className="mt-1 normal-case tracking-normal">Gratis. Bayarnya cukup dengan kabar.</p>
-                <div aria-hidden className="mt-5 flex h-10 items-stretch justify-center gap-[2px]">
+                {/* Stempel Hanko Jepang */}
+                <div className="mt-4 flex items-center justify-between border-t border-dashed border-printink/40 pt-3">
+                  <span className="text-[10px] tracking-widest opacity-70">
+                    ZINE · ED. 2026
+                  </span>
+                  <span
+                    aria-label="Stempel terverifikasi"
+                    className="inline-flex items-center gap-1.5 -rotate-3 border-2 border-spot px-2 py-0.5 text-[10px] font-bold tracking-widest text-spot"
+                  >
+                    <span className="text-xs leading-none">済</span>
+                    <span>HAKIM</span>
+                  </span>
+                </div>
+                <div aria-hidden className="mt-4 flex h-10 items-stretch justify-center gap-[2px]">
                   {bars.map((b, i) => (
                     <span key={i} className={i % 2 ? "" : "bg-printink"} style={{ width: b }} />
                   ))}
