@@ -1,9 +1,11 @@
 /**
  * SEMUA ISI SITUS PORTOFOLIO ABDULLAH AL-HAKIM.
  */
-import sniperRimba from "../assets/karya/sniper-rimba.jpg";
-import sonata from "../assets/karya/sonata.jpg";
-import theQuintilum from "../assets/karya/the-quintilum.jpg";
+import devsweepLive from "../assets/rilis/previews/devsweep-live.png";
+import portguardLive from "../assets/rilis/previews/portguard-live.png";
+import quintilumLive from "../assets/rilis/previews/quintilum-live.png";
+import sniperLive from "../assets/rilis/previews/sniper-live.png";
+import sonataDesktop from "../assets/rilis/sonata/desktop.png";
 
 export const profil = {
   nama: "Abdullah Al-Hakim",
@@ -19,6 +21,7 @@ export const profil = {
 
 export type Karya = {
   id: string;
+  rilisId?: string;
   judul: string;
   tahun: string;
   ringkas: string;
@@ -33,6 +36,7 @@ export type Karya = {
 export const karya: Karya[] = [
   {
     id: "rimba-sniper",
+    rilisId: "rimba-sniper",
     judul: "RIMBA Sniper 3D",
     tahun: "2026",
     ringkas: "Game berburu sniper 3D untuk Web/PWA (PC) & Android dengan balistik realistis, kamera peluru, dan bengkel senjata 3D.",
@@ -40,19 +44,16 @@ export const karya: Karya[] = [
     perkakas: ["Three.js", "TypeScript", "React", "PWA", "Capacitor"],
     cerita:
       "Membangun game sniper 3D dari nol di atas Three.js dengan simulasi gravitasi, hambatan udara, arah angin, pengaturan zeroing jarak, dan kamera peluru sinematik. Dilengkapi tiga bioma 3D, tiga mode permainan (berburu bebas, misi, dan lapangan latihan), bengkel kustomisasi senapan 3D, dukungan PWA (bisa di-install di PC dan dimainkan offline), serta pemaketan APK Android otomatis lewat Capacitor dan GitHub Actions.",
-    gambar: sniperRimba,
-    alt: "Ilustrasi proyek RIMBA Sniper Hunter 3D — game berburu 3D berbasis Three.js, PWA, dan Capacitor.",
+    gambar: sniperLive,
+    alt: "Tangkapan layar langsung RIMBA Sniper Hunter 3D — game berburu 3D berbasis Three.js, PWA, dan Capacitor.",
     tautan: [
-      { label: "Main Web / Install PC (PWA)", url: "https://sniper-hunter-game.vercel.app" },
-      {
-        label: "Download APK Android",
-        url: "https://github.com/AbdullahAl-Hakim/Sniper-Hunter-Game/releases/latest/download/rimba-sniper-hunter.apk",
-      },
       { label: "GitHub", url: "https://github.com/AbdullahAl-Hakim/Sniper-Hunter-Game" },
+      { label: "Main Web / PWA", url: "https://sniper-hunter-game.vercel.app" },
     ],
   },
   {
     id: "the-quintilum",
+    rilisId: "the-quintilum",
     judul: "The Quintilum",
     tahun: "2026",
     ringkas: "Game survival horror 3D untuk Web & Android dengan multiplayer P2P, peta multi-lantai, teka-teki, dan audio prosedural.",
@@ -60,18 +61,15 @@ export const karya: Karya[] = [
     perkakas: ["Three.js", "TypeScript", "React", "PeerJS", "Capacitor"],
     cerita:
       "Membangun game horor 3D dari nol di atas Three.js lengkap dengan peta multi-lantai dan blueprint, sistem teka-teki, catatan misteri, AI entitas, audio prosedural, serta mode multiplayer peer-to-peer lewat PeerJS. Dilengkapi kontrol sentuh mobile, pengaturan kualitas grafis dan tingkat kesulitan, serta build APK Android resmi melalui Capacitor.",
-    gambar: theQuintilum,
-    alt: "Ilustrasi proyek The Quintilum — game survival horror 3D berbasis Three.js, PeerJS, dan Capacitor.",
+    gambar: quintilumLive,
+    alt: "Tangkapan layar langsung The Quintilum — game survival horror 3D berbasis Three.js, PeerJS, dan Capacitor.",
     tautan: [
-      {
-        label: "Download APK Android",
-        url: "https://github.com/AbdullahAl-Hakim/The-Quintilum/releases/latest",
-      },
       { label: "GitHub", url: "https://github.com/AbdullahAl-Hakim/The-Quintilum" },
     ],
   },
   {
     id: "sonata",
+    rilisId: "sonata",
     judul: "Sonata",
     tahun: "2026",
     ringkas: "Pemutar musik pribadi lintas platform (Android APK, Desktop Rust/Tauri, & Web) dengan unduhan offline, Sonata AI lokal, dan Sonata Connect (remote HP via QR & sync 1 akun).",
@@ -79,11 +77,42 @@ export const karya: Karya[] = [
     perkakas: ["Rust", "Tauri", "React Native", "Expo", "TypeScript", "React"],
     cerita:
       "Membangun ekosistem pemutar musik pribadi dalam struktur monorepo: aplikasi Android (Expo & React Native) dan aplikasi Desktop native mandiri (Rust + Tauri v2 + Axum) tanpa perlu backend eksternal. Dilengkapi unduhan offline, lirik, sleep timer, Smart Shuffle, 6 tema warna, Sonata AI lokal (OCR on-device ML Kit & impor playlist), serta Sonata Connect untuk remote control ala Spotify Connect via QR Code, handoff pemutaran HP ↔ Laptop, dan sinkronisasi library 1 akun secara real-time.",
-    gambar: sonata,
-    alt: "Ilustrasi proyek Sonata — aplikasi pemutar musik pribadi untuk Android, Desktop, dan Web.",
+    gambar: sonataDesktop,
+    alt: "Tangkapan layar langsung Sonata Desktop — aplikasi pemutar musik pribadi untuk Android, Desktop, dan Web.",
     tautan: [
       { label: "GitHub", url: "https://github.com/AbdullahAl-Hakim/Sonata" },
-      { label: "Release", url: "https://github.com/AbdullahAl-Hakim/Sonata/releases/latest" },
+    ],
+  },
+  {
+    id: "devsweep",
+    rilisId: "devsweep",
+    judul: "devsweep",
+    tahun: "2026",
+    ringkas: "Disk sweeper & full-disk explorer TUI super cepat untuk Linux berbasis Rust dan Ratatui.",
+    peran: "Systems & CLI developer",
+    perkakas: ["Rust", "Ratatui", "Rayon", "Crossterm", "Linux"],
+    cerita:
+      "Utilitas terminal Rust dengan dua mode dalam satu binary ringkas: Dev Sweep untuk membersihkan artefak proyek (node_modules, Rust target, Gradle, pacman, Docker) dan Full Disk Explorer untuk memetakan seluruh partisi `/` secara paralel dengan update tree in-memory instan, proteksi path sistem kritis, serta mode --dry-run.",
+    gambar: devsweepLive,
+    alt: "Tangkapan layar langsung devsweep — disk sweeper & explorer TUI Rust di Linux.",
+    tautan: [
+      { label: "GitHub", url: "https://github.com/AbdullahAl-Hakim/devsweep" },
+    ],
+  },
+  {
+    id: "portguard",
+    rilisId: "portguard",
+    judul: "portguard",
+    tahun: "2026",
+    ringkas: "Control center TUI Linux untuk memantau port aktif, RAM per PID, Docker, dan multi-service project.",
+    peran: "Systems & CLI developer",
+    perkakas: ["Rust", "Ratatui", "Linux /proc", "Docker CLI"],
+    cerita:
+      "Tool terminal Rust + Ratatui untuk memantau seluruh port lokal beserta konsumsi RAM per PID, mengontrol container Docker (start, stop, restart, logs), serta menyalakan seluruh stack proyek monorepo dan docker-compose dari satu layar lengkap dengan auto-detect port dari log live.",
+    gambar: portguardLive,
+    alt: "Tangkapan layar langsung portguard — monitor port, RAM, Docker, dan project stack TUI Rust.",
+    tautan: [
+      { label: "GitHub", url: "https://github.com/AbdullahAl-Hakim/portguard" },
     ],
   },
 ];

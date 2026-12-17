@@ -278,6 +278,9 @@ export function Works() {
                 Serakkan di meja
               </button>
             )}
+            <a href="#/rilis" className="tombol tombol-isi">
+              Semua Rilis &amp; Unduh →
+            </a>
           </div>
         </div>
       </div>
@@ -410,15 +413,30 @@ function Sheet({
               <dd>{k.perkakas.join(" · ")}</dd>
             </dl>
             <p className="mt-7 max-w-[58ch] text-[17px] leading-relaxed">{k.cerita}</p>
-            {k.tautan && k.tautan.length > 0 && (
+            {(k.rilisId || (k.tautan && k.tautan.length > 0)) && (
               <div className="mt-7 flex flex-wrap gap-2">
-                {k.tautan.map((t, ti) => (
+                {k.rilisId && (
+                  <button
+                    type="button"
+                    className="tombol tombol-isi"
+                    onClick={() => {
+                      const target = `#/rilis/${k.rilisId}`;
+                      ref.current?.close();
+                      document.documentElement.style.overflow = "";
+                      onClose();
+                      window.location.hash = target;
+                    }}
+                  >
+                    Buka di Rilis &amp; Unduh <span aria-hidden>→</span>
+                  </button>
+                )}
+                {k.tautan?.map((t) => (
                   <a
                     key={t.url}
                     href={t.url}
                     target="_blank"
                     rel="noreferrer"
-                    className={ti === 0 ? "tombol tombol-isi" : "tombol"}
+                    className="tombol"
                   >
                     {t.label} <span aria-hidden>↗</span>
                   </a>

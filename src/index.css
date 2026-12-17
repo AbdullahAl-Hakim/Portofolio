@@ -409,3 +409,9 @@ dialog.lembar[open] {
     print-color-adjust: exact;
   }
 }
+
+/* ---------- Risograph Duotone untuk Katalog Rilis (#/rilis) ---------- */
+.riso-duotone {
+  filter: grayscale(100%) contrast(1.25) brightness(1.06);
+  mix-blend-mode: screen;
+}

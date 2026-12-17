@@ -14,9 +14,13 @@ const NAV = [
   { id: "struk", label: "Struk" },
 ];
 
-function useActiveSection() {
+function useActiveSection(inReleases: boolean) {
   const [active, setActive] = useState("atas");
   useEffect(() => {
+    if (inReleases) {
+      setActive("karya");
+      return;
+    }
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) if (e.isIntersecting) setActive(e.target.id);
@@ -28,13 +32,13 @@ function useActiveSection() {
       if (el) io.observe(el);
     }
     return () => io.disconnect();
-  }, []);
-  return active;
+  }, [inReleases]);
+  return inReleases ? "karya" : active;
 }
 
-export function TopBar() {
+export function TopBar({ inReleases = false }: { inReleases?: boolean }) {
   const t = useStore(theme);
-  const active = useActiveSection();
+  const active = useActiveSection(inReleases);
 
   return (
     <>
