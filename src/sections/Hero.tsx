@@ -1,4 +1,6 @@
 import { useEffect, useRef } from "react";
+import animeBocchi from "../assets/anime-bocchi.jpg";
+import { Duotone } from "../components/Duotone";
 import { FluidName } from "../components/FluidName";
 import { InlineField } from "../components/InlineField";
 import { profil } from "../data/content";
@@ -209,7 +211,28 @@ export function Hero() {
         className="pointer-events-none absolute inset-0 h-full w-full"
       />
 
-      <div className="relative grid gap-10 md:grid-cols-12">
+      {/* Cetak Screenprint Anime Penuh Sisi Kanan Hero (seamless tanpa garis potong atas) */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-y-0 right-0 z-0 hidden w-[46vw] max-w-[660px] select-none opacity-[0.34] sm:block [mask-image:linear-gradient(to_left,black_38%,rgba(0,0,0,0.5)_72%,transparent_100%)]"
+      >
+        <Duotone
+          src={animeBocchi}
+          alt=""
+          className="h-full w-full [&_img]:h-full [&_img]:w-full [&_img]:object-cover [&_img]:object-top"
+        />
+      </div>
+
+      {/* Teks vertikal Jepang tipis bergaya majalah desain Tokyo */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute right-3 top-28 z-10 hidden select-none font-mono text-[11px] tracking-[0.28em] text-soft/75 xl:block"
+        style={{ writingMode: "vertical-rl" }}
+      >
+        ハキム · 作品集 · 二〇二六
+      </div>
+
+      <div className="relative z-10 grid gap-10 md:grid-cols-12">
         <div className="md:col-span-8">
           <h1 className="sr-only">
             {profil.nama} — {profil.peran}
@@ -234,6 +257,21 @@ export function Hero() {
         </div>
 
         <div className="md:col-span-3 md:col-start-10">
+          <div className="mb-4 flex items-center justify-between gap-2">
+            <span
+              aria-hidden
+              className="grid h-2.5 w-20 grid-cols-4 border border-ink/25"
+            >
+              <span className="bg-ink" />
+              <span className="bg-spot" />
+              <span className="bg-paper2" />
+              <span className="bg-soft" />
+            </span>
+            <span className="font-mono text-[10px] italic text-soft">
+              ˈhɑː.kɪm
+            </span>
+          </div>
+
           <dl className="label grid grid-cols-[auto_1fr] gap-x-4 gap-y-2">
             <dt className="text-soft">Basis</dt>
             <dd>{profil.kota}</dd>
@@ -253,7 +291,7 @@ export function Hero() {
         </div>
       </div>
 
-      <div className="relative mt-14">
+      <div className="relative z-10 mt-14">
         <FluidName name={profil.nama} />
         <div className="label mt-4 flex items-center justify-between text-soft">
           <span>
