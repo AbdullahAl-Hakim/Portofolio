@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import animeBocchi from "../assets/anime-bocchi.jpg";
+import { Duotone } from "../components/Duotone";
 import { InlineField } from "../components/InlineField";
 import { pesan, profil } from "../data/content";
 import { setVisitor, visitor } from "../lib/session";
@@ -234,10 +236,25 @@ export function Contact() {
   const blocked = sending || cooldownLeft > 0 || dailyRemaining <= 0;
 
   return (
-    <section id="kontak" className="scroll-mt-14 border-t border-ink px-5 py-20 md:px-10 md:py-28">
-      <div className="flex flex-wrap items-end justify-between gap-6">
+    <section
+      id="kontak"
+      className="relative overflow-hidden scroll-mt-14 border-t border-ink px-5 py-20 md:px-10 md:py-28"
+    >
+      {/* Cetak Screenprint Anime Sisi Kanan (seamless, ikut warna tinta TopBar) */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-y-0 right-0 z-0 hidden w-[40vw] max-w-[540px] select-none opacity-[0.26] lg:block [mask-image:linear-gradient(to_left,black_38%,rgba(0,0,0,0.48)_72%,transparent_100%)]"
+      >
+        <Duotone
+          src={animeBocchi}
+          alt=""
+          className="h-full w-full [&_img]:h-full [&_img]:w-full [&_img]:object-cover [&_img]:object-top"
+        />
+      </div>
+
+      <div className="relative z-10 flex flex-wrap items-end justify-between gap-6">
         <div>
-          <p className="label text-soft">Kontak · langsung ke Gmail</p>
+          <p className="label text-soft">連絡 · Kontak · langsung ke Gmail</p>
           <h2 className="judul mt-3 text-[clamp(2.5rem,6vw,5rem)]">Susun pesanmu.</h2>
         </div>
         <p className="max-w-[42ch] text-soft">
@@ -246,7 +263,7 @@ export function Contact() {
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} noValidate>
+      <form onSubmit={handleSubmit} noValidate className="relative z-10">
         {/* Honeypot anti-bot: tidak terlihat oleh manusia */}
         <input
           type="text"
