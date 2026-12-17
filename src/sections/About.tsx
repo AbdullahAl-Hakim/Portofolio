@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import animeAbout from "../assets/anime-about.jpg";
+import { Duotone } from "../components/Duotone";
 import { profil, tanya } from "../data/content";
 import { bump, visitor } from "../lib/session";
 import { useStore } from "../lib/store";
@@ -51,14 +53,39 @@ export function About() {
       <div className="grid gap-12 md:grid-cols-12">
         <div className="md:col-span-5">
           <div className="md:sticky md:top-24">
-            <p className="label text-soft">Tentang · wawancara swalayan</p>
+            <p className="label text-soft">対談 · Tentang · wawancara swalayan</p>
             <h2 className="judul mt-3 text-[clamp(2.5rem,7vw,6rem)]">Tanya saja.</h2>
             <p className="mt-5 max-w-[40ch] text-soft">
               Biodata panjang jarang dibaca sampai habis. Pilih pertanyaannya, urutannya terserah kamu — saya jawab
               satu per satu.
             </p>
 
-            <ul className="mt-8 border-t border-ink">
+            {/* Poster Anime Editorial Berbingkai (Proporsional & Sticky bersama daftar pertanyaan) */}
+            <figure className="mt-5 max-w-[290px] border border-ink bg-paper p-2.5 shadow-[4px_4px_0_var(--ink)]">
+              <div className="mb-2 flex items-center justify-between">
+                <span
+                  aria-hidden
+                  className="grid h-2 w-16 grid-cols-4 border border-ink/25"
+                >
+                  <span className="bg-ink" />
+                  <span className="bg-spot" />
+                  <span className="bg-paper2" />
+                  <span className="bg-soft" />
+                </span>
+                <span className="font-mono text-[9.5px] italic text-soft">
+                  対談 · 自己紹介
+                </span>
+              </div>
+              <div className="overflow-hidden border border-ink bg-spot">
+                <Duotone
+                  src={animeAbout}
+                  alt="Ilustrasi anime dialog editorial"
+                  className="aspect-[4/3] w-full [&_img]:object-center"
+                />
+              </div>
+            </figure>
+
+            <ul className="mt-6 border-t border-ink">
               {tanya.map((t, i) => {
                 const used = asked.includes(i);
                 return (
@@ -105,7 +132,9 @@ export function About() {
                 ref={order === asked.length - 1 ? lastRef : undefined}
                 className="scroll-mb-24 border-b border-line py-7"
               >
-                <p className="label text-soft">{name || "Kamu"} bertanya —</p>
+                <p className="label text-soft">
+                  <span className="text-spot">Q.0{order + 1}</span> · {name || "Kamu"} bertanya —
+                </p>
                 <h3 className="judul mt-2 text-[clamp(1.25rem,2.2vw,1.75rem)] !leading-[1.05]">{tanya[i].q}</h3>
                 <p className="mt-4 max-w-[56ch] text-[clamp(1.05rem,1.5vw,1.25rem)] leading-relaxed">
                   <Typed text={tanya[i].a} />
